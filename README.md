@@ -52,16 +52,6 @@ No API keys, Firebase accounts, or `.env` configuration are needed.
 ./gradlew :app:lintDebug
 ```
 
-### Release Signing Outside AI Studio
-To create a signed release build on your own machine, generate a private keystore (never commit it to Git) and pass it via environment variables:
-
-```bash
-export KEYSTORE_PATH="/path/to/your-release-key.jks"
-export STORE_PASSWORD="your-store-password"
-export KEY_PASSWORD="your-key-password"
-./gradlew :app:assembleRelease
-```
-
 ## Project Structure
 
 - `app/src/main/assets/tamil_calendar_2027.json` — Bundled 100% offline 2027 Thirukanitha dataset
