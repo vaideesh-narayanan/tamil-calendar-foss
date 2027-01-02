@@ -141,4 +141,27 @@ class CalendarViewModelTest {
         assertNotNull(vm.uiState.value.selectedDay?.festival)
         advanceUntilIdle()
     }
+
+    @Test
+    fun `search query is clamped and factory rejects unsupported ViewModel class`() = runTest(testDispatcher) {
+        val vm = createLoadedViewModel()
+        val hugeInput = "a".repeat(500)
+        vm.updateSearchQuery(hugeInput)
+        assertEquals(TamilCalendarRepository.MAX_SEARCH_QUERY_LENGTH, vm.uiState.value.searchQuery.length)
+        assertTrue(vm.uiState.value.searchResults.isEmpty())
+
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val factory = CalendarViewModel.Factory(
+            calendarRepository = TamilCalendarRepository(context),
+            themePreferencesRepository = ThemePreferencesRepository(context)
+        )
+        class UnsupportedViewModel : androidx.lifecycle.ViewModel()
+        var threw = false
+        try {
+            factory.create(UnsupportedViewModel::class.java)
+        } catch (_: IllegalArgumentException) {
+            threw = true
+        }
+        assertTrue("Expected Factory.create to reject unsupported ViewModel class", threw)
+    }
 }

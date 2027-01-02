@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">தமிழ் நாட்காட்டி</string>
+    <string name="app_name">நாட்காட்டி</string>
     <string name="nav_month">மாதம்</string>
     <string name="nav_festivals">விழாக்கள்</string>
     <string name="nav_search">தேடல்</string>
@@ -23,13 +23,13 @@
     <string name="evening_label">மாலை</string>
     <string name="search_placeholder">விழா, மாதம், திதி, நட்சத்திரம்…</string>
     <string name="search_empty_title">விரைவாகத் தேடுங்கள்</string>
-    <string name="search_empty_subtitle">2027-ஆம் ஆண்டின் விழாக்கள், தமிழ் மாதங்கள், திதி, நட்சத்திரம் அல்லது தேதியைக் கொண்டு ஆஃப்லைனில் தேடலாம்.</string>
+    <string name="search_empty_subtitle">2027-ஆம் ஆண்டின் விழாக்கள், தமிழ் மாதங்கள், திதி, நட்சத்திரம் அல்லது தேதியைக் கொண்டு இணைப்பற்ற முறையில் தேடலாம்.</string>
     <string name="search_no_results_title">முடிவுகள் இல்லை</string>
     <string name="search_no_results_subtitle">வேறொரு சொல் அல்லது தேதியை முயற்சிக்கவும்.</string>
     <string name="loading_calendar">நாட்காட்டி தயாராகிறது…</string>
     <string name="error_loading_title">தகவலை வாசிக்க முடியவில்லை</string>
     <string name="error_retry">மீண்டும் முயற்சி</string>
-    <string name="offline_badge">100% ஆஃப்லைன் • விளம்பரமில்லை</string>
+    <string name="offline_badge">100% இணைப்பற்ற • விளம்பரமில்லை</string>
     <string name="solar_sheet_title">2027 தமிழ் ஆண்டுக் குறிப்பு</string>
     <string name="solar_sheet_months_title">தமிழ் மாதப் பிறப்பு நாட்கள்</string>
     <string name="solar_sheet_disclaimer">குறிப்பு: திதி, நட்சத்திரம் மற்றும் மாற்ற நேரங்கள் தர்மபுரி (12.13°N, 78.16°E) சூரிய உதய நேரத்திற்குத் திருக்கணித (லஹிரி அயனாம்சம்) முறையில் கணக்கிடப்பட்டுள்ளன. DrikPanchang, AstroTamil மற்றும் தமிழ்நாடு அரசு 2027 விடுமுறைப் பட்டியலுடன் சரிபார்க்கப்பட்டது. நல்ல நேரம் பாரம்பரிய தமிழ் நாட்காட்டி அட்டவணையைப் பின்பற்றுகிறது.</string>
@@ -41,6 +41,21 @@
     <string name="filter_fasting">விரத நாட்கள்</string>
     <string name="filter_month_birth">மாதப் பிறப்பு</string>
     <string name="close_label">மூடுக</string>
-    <string name="daily_banner_cd">தமிழ் நாட்காட்டி அலங்காரப் பின்னணி</string>
+    <string name="daily_banner_cd">நாட்காட்டி அலங்காரப் பின்னணி</string>
     <string name="tamil_year_note_label">ஆண்டுக் குறிப்பு</string>
+    <string name="about_section_title">செயலிப் பற்றி</string>
+    <string name="about_ecosystem_label">வேராணி (Verani) செயலித் தொகுப்பு</string>
+    <string name="about_foss_badge">கட்டற்ற, திறந்த மூல மென்பொருள்</string>
+    <string name="about_license_label">உரிமம்: GNU GPLv3</string>
+    <string name="about_pledge_offline">முழு இணைப்பற்ற செயலி</string>
+    <string name="about_pledge_no_permissions">அனுமதிகள் எதுவும் இல்லை</string>
+    <string name="about_pledge_privacy">தனியுரிமை முதன்மை</string>
+    <string name="about_pledge_no_tracking">கண்காணிப்பு இல்லை</string>
+    <string name="about_pledge_no_data">தரவு சேகரிப்பு எதுவுமில்லை</string>
+    <string name="about_source_title">மூலக் குறியீடு</string>
+    <string name="about_source_url">https://github.com/vaideesh-narayanan/tamil-calendar-foss</string>
+    <string name="about_open_source_cd">மூலக் குறியீடு பக்கத்தைத் திற</string>
+    <string name="about_copy_source_cd">மூலக் குறியீடு முகவரியை நகலெடு</string>
+    <string name="about_copied_message">முகவரி நகலெடுக்கப்பட்டது</string>
+    <string name="about_browser_unavailable">உலாவியைத் திறக்க முடியவில்லை</string>
 </resources>

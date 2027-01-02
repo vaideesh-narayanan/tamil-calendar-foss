@@ -100,11 +100,11 @@ class CalendarViewModel(
                         )
                     }
                 },
-                onFailure = { error ->
+                onFailure = {
                     _uiState.update {
                         it.copy(
                             loadState = CalendarLoadState.Error(
-                                error.localizedMessage ?: "உள்ளூர் JSON கோப்பை வாசிக்க முடியவில்லை"
+                                "உள்ளூர் நாட்காட்டித் தரவை வாசிக்க முடியவில்லை"
                             )
                         )
                     }
@@ -216,10 +216,11 @@ class CalendarViewModel(
     }
 
     fun updateSearchQuery(query: String) {
+        val bounded = query.take(TamilCalendarRepository.MAX_SEARCH_QUERY_LENGTH)
         _uiState.update {
             it.copy(
-                searchQuery = query,
-                searchResults = calendarRepository.search(query)
+                searchQuery = bounded,
+                searchResults = calendarRepository.search(bounded)
             )
         }
     }
@@ -245,6 +246,9 @@ class CalendarViewModel(
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            require(modelClass == CalendarViewModel::class.java) {
+                "Unsupported ViewModel class: ${modelClass.name}"
+            }
             return CalendarViewModel(calendarRepository, themePreferencesRepository) as T
         }
     }

@@ -9,7 +9,7 @@ android {
   compileSdk { version = release(37) { minorApiLevel = 0 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.tamilcalendar.vknmpt"
+    applicationId = "app.verani.naatkaatti"
     minSdk = 24
     targetSdk = 37
     versionCode = 1
@@ -69,12 +69,9 @@ android {
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)
-  implementation(libs.androidx.compose.material.icons.core)
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)
-  implementation(libs.androidx.compose.ui.graphics)
-  implementation(libs.androidx.compose.ui.tooling.preview)
   implementation(libs.androidx.core.ktx)
   implementation(libs.androidx.datastore.preferences)
   implementation(libs.androidx.lifecycle.runtime.compose)
@@ -82,7 +79,6 @@ dependencies {
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.coil.compose)
   implementation(libs.kotlinx.coroutines.android)
-  implementation(libs.kotlinx.coroutines.core)
   implementation(libs.moshi.kotlin)
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
@@ -98,4 +94,22 @@ dependencies {
   debugImplementation(libs.androidx.compose.ui.test.manifest)
   debugImplementation(libs.androidx.compose.ui.tooling)
   "ksp"(libs.moshi.kotlin.codegen)
+
+  constraints {
+    implementation("com.squareup.okhttp3:okhttp:4.12.1") {
+      because("Blocks compromised eMudhra intermediate certificates (patch update within 4.12.x)")
+    }
+    implementation("org.jetbrains.kotlin:kotlin-reflect:2.4.21") {
+      because("Aligns kotlin-reflect with Kotlin 2.4.21 and replaces legacy 1.8.21 artifact")
+    }
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.12.0") {
+      because("Patches CVE-2026-135271 advisory tracked for kotlinx.serialization < 1.12.0")
+    }
+    testImplementation("org.bouncycastle:bcprov-jdk18on:1.84") {
+      because("Patches CVE-2025-14813, CVE-2026-0636, and CVE-2026-5598 on unit test classpath")
+    }
+    testImplementation("com.google.guava:guava:33.8.0-jre") {
+      because("Patches CVE-2026-102554 on unit test classpath")
+    }
+  }
 }

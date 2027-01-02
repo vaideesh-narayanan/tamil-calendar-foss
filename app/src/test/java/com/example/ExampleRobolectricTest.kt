@@ -22,7 +22,7 @@ class ExampleRobolectricTest {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
     assertTrue("Expected non-blank app_name", appName.isNotBlank())
-    assertEquals("தமிழ் நாட்காட்டி", appName)
+    assertEquals("நாட்காட்டி", appName)
   }
 
   @Test

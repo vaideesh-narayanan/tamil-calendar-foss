@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.FestivalFilter
 import com.example.data.TamilCalendarRepository
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -142,5 +144,24 @@ class TamilCalendarRepositoryTest {
         assertTrue(repo.search("சித்திரை 1").any { it.isoDate == "2027-04-14" })
         assertTrue(repo.search("ரோகிணி").isNotEmpty())
         assertTrue(repo.search("2027-12-12").any { it.festival?.contains("திருக்கார்த்திகை") == true })
+    }
+
+    @Test
+    fun `concurrent calendar loads publish consistent index and search handles oversized input`() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = TamilCalendarRepository(context)
+        val results = (1..8).map {
+            async { repo.loadCalendar() }
+        }.awaitAll()
+
+        assertTrue(results.all { it.isSuccess })
+        assertEquals(365, results.first().getOrThrow().days.size)
+        assertNotNull(repo.getDay("2027-04-14"))
+        assertEquals(31, repo.getMonthDays(1).size)
+        assertTrue(repo.getFestivals(FestivalFilter.ALL).isNotEmpty())
+
+        // Oversized input must safely clamp and never match unexpectedly or throw
+        val hugeQuery = "த".repeat(10_000)
+        assertTrue(repo.search(hugeQuery).isEmpty())
     }
 }

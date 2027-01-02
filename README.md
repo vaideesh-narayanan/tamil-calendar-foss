@@ -1,15 +1,17 @@
-# தமிழ் நாட்காட்டி 2027 (Tamil Calendar)
+# நாட்காட்டி (வேராணி / Verani)
 
-A minimalist, ad-free, **100% offline** open-source Tamil Calendar Android app built with **Kotlin** and **Jetpack Compose (Material 3)**. Designed as a clean, privacy-respecting FOSS alternative to commercial calendar apps, with all text in pure Tamil script and every date stored locally inside the app.
+A minimalist, ad-free, **100% offline (இணைப்பற்ற)** open-source Tamil Calendar Android app (`app.verani.naatkaatti`) in the **வேராணி (Verani)** app ecosystem, built with **Kotlin** and **Jetpack Compose (Material 3)**. All text is in pure Tamil script and every date is stored locally inside the app.
+
+- **Source Code**: https://github.com/vaideesh-narayanan/tamil-calendar-foss
 
 ## Features
 
-- **100% Offline & Zero Permissions**: No internet access, no API keys, no servers, no ads, and no analytics.
+- **100% Offline (இணைப்பற்ற) & Zero Permissions**: No internet access, no API keys, no servers, no ads, and no tracking.
 - **Monthly Calendar Grid (`மாதம்`)**: Clean 7-column grid showing Gregorian and Tamil dates, overlapping Tamil month span (`மார்கழி – தை`), Tamil solar year transition badge (**பராபவ வருடம் → பிலவங்க வருடம்** on April 14, 2027), festival/fasting/month-birth indicators, quick `இன்று` jump button, and a selected-day preview card.
 - **Detailed Daily View (`தினக் குறிப்பு`)**: Displays the Tamil date, Tamil month, Tamil solar year note, festival highlight banner, **Tithi (திதி)** and **Nakshatram (நட்சத்திரம்)** with exact transition times, traditional **Nalla Neram (நல்ல நேரம்)**, and **Dharmapuri Sunrise & Sunset** timings with previous/next day steppers.
 - **Festivals List (`விழாக்கள்`)**: Chronological 2027 festivals and observances grouped by month with instant filter chips (`அனைத்தும்`, `பண்டிகைகள்`, `விரத நாட்கள்`, `மாதப் பிறப்பு`).
 - **Instant Offline Search (`தேடல்`)**: Search across all 365 days by festival name, Tamil month, Tithi, Nakshatram, weekday, or date—with one-tap Tamil suggestion chips.
-- **Solar Year Info Sheet (`ஆண்டுக் குறிப்பு`)**: Shows the 2027 Parabhava → Plavanga transition, all 12 tappable Tamil month start dates, the Vaikunta Ekadashi 2027 note, and verified data sources.
+- **Solar Year Info & About Sheet (`ஆண்டுக் குறிப்பு` / `செயலிப் பற்றி`)**: Shows the 2027 Parabhava → Plavanga transition, all 12 tappable Tamil month start dates, the Vaikunta Ekadashi 2027 note, verified data sources, and the pure-Tamil **வேராணி (Verani)** FOSS & privacy section with a tappable and copyable GitHub source link.
 - **Optional Dark Mode**: Switch between warm cream/maroon/gold light mode and deep walnut/gold dark mode; preference is saved strictly on device via DataStore.
 - **Adaptive Layout & Accessibility**: Edge-to-edge layout, `NavigationBar` on phones and `NavigationRail` on tablets/foldables, offline-bundled `Noto Serif Tamil` & `Noto Sans Tamil` fonts, minimum `48.dp` touch targets, and TalkBack content descriptions.
 
@@ -67,4 +69,4 @@ See [PRIVACY.md](PRIVACY.md). This app requests **zero permissions** and collect
 ## License
 
 Licensed under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE](LICENSE).
-Copyright (C) 2027 Tamil Calendar Contributors.
+Copyright (C) 2027 Verani (வேராணி) Contributors.
